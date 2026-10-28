@@ -27,7 +27,7 @@ object Graph {
 
     val neoApi: NasaNeoApi = retrofit.create(NasaNeoApi::class.java)
 
-    val repository: NeoRepository by lazy {
+    val repository: NeoDataSource by lazy {
         NeoRepository(api = neoApi, apiKey = BuildConfig.NASA_API_KEY)
     }
 }

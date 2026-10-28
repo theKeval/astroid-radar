@@ -18,10 +18,11 @@ import kotlinx.coroutines.withContext
 class NeoRepository(
     private val api: NasaNeoApi,
     private val apiKey: String,
-) {
+) : NeoDataSource {
+
     private val cache = ConcurrentHashMap<String, Asteroid>()
 
-    suspend fun getUpcomingAsteroids(days: Int = DEFAULT_DAYS): List<Asteroid> =
+    override suspend fun getUpcomingAsteroids(days: Int): List<Asteroid> =
         withContext(Dispatchers.IO) {
             val today = LocalDate.now(ZoneOffset.UTC)
             val lastDay = today.plusDays((days - 1).coerceAtLeast(0).toLong())
@@ -45,15 +46,11 @@ class NeoRepository(
             asteroids
         }
 
-    fun getCachedAsteroid(id: String): Asteroid? = cache[id]
+    override fun getCachedAsteroid(id: String): Asteroid? = cache[id]
 
-    suspend fun getAsteroidDetails(id: String): Asteroid =
+    override suspend fun getAsteroidDetails(id: String): Asteroid =
         withContext(Dispatchers.IO) {
             api.getAsteroid(id = id, apiKey = apiKey).toAsteroid()
                 ?: error("NASA returned an empty record for object $id")
         }.also { cache[it.id] = it }
-
-    private companion object {
-        const val DEFAULT_DAYS = 7
-    }
 }

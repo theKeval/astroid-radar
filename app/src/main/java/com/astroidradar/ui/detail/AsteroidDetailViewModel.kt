@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.astroidradar.data.Graph
+import com.astroidradar.data.NeoDataSource
 import com.astroidradar.data.model.Asteroid
 import com.astroidradar.ui.toUserMessage
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,9 +24,8 @@ data class AsteroidDetailUiState(
 
 class AsteroidDetailViewModel(
     private val asteroidId: String,
+    private val repository: NeoDataSource = Graph.repository,
 ) : ViewModel() {
-
-    private val repository = Graph.repository
 
     private val cachedAsteroid = repository.getCachedAsteroid(asteroidId)
 

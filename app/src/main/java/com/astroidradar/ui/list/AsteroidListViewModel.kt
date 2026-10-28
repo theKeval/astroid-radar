@@ -3,6 +3,7 @@ package com.astroidradar.ui.list
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.astroidradar.data.Graph
+import com.astroidradar.data.NeoDataSource
 import com.astroidradar.data.model.Asteroid
 import com.astroidradar.ui.toUserMessage
 import kotlinx.coroutines.Job
@@ -23,9 +24,9 @@ data class AsteroidListUiState(
         get() = asteroids.count { it.isPotentiallyHazardous }
 }
 
-class AsteroidListViewModel : ViewModel() {
-
-    private val repository = Graph.repository
+class AsteroidListViewModel(
+    private val repository: NeoDataSource = Graph.repository,
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AsteroidListUiState())
     val uiState: StateFlow<AsteroidListUiState> = _uiState.asStateFlow()
