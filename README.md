@@ -72,24 +72,6 @@ com.astroidradar
 - **Detail screen**: renders instantly from the list's cached object, then refreshes with the full orbital record. If that second call fails, the basic data stays on screen with a retry banner.
 - **Navigation**: `navigation-compose` with a typed route, `asteroid/{asteroidId}`.
 
-## Tests
-
-Unit tests drive the list ViewModel with synthetic fixtures (`FakeNeoDataSource`), so
-failure, retry and recovery are verified without a network, an emulator or an API key:
-
-```bash
-./gradlew :app:testDebugUnitTest
-```
-
-Covered:
-
-- successful load → content, no error
-- failed load → readable error instead of a false "no asteroids" result
-- retry after failure → error cleared, data shown
-- failed refresh → existing data kept, error surfaced
-- duplicate refresh while a request is in flight → ignored
-- `Throwable.toUserMessage()` mapping for timeout, 429, 5xx, IO and unknown failures
-
 ## Notes
 
 - The radar marker's distance from the centre is a **log scale** of lunar distance, so objects from 0.1 LD to 100+ LD are all visible on one dial.
