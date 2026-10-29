@@ -47,6 +47,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.astroidradar.data.model.Asteroid
 import com.astroidradar.ui.components.AsteroidCard
 import com.astroidradar.ui.components.CountPill
+import com.astroidradar.ui.components.EmptyPanel
 import com.astroidradar.ui.components.ErrorPanel
 import com.astroidradar.ui.components.PulsingDot
 import com.astroidradar.ui.components.RadarLoader
@@ -82,13 +83,11 @@ fun AsteroidListScreen(
                 .statusBarsPadding()
                 .navigationBarsPadding(),
         ) {
-            // TODO(E4): pass viewModel::refresh here so the header button works.
-            RadarHeader(state = state, onRefresh = {})
+            RadarHeader(state = state, onRefresh = viewModel::refresh)
 
             val error = state.error
             if (error != null && state.asteroids.isNotEmpty()) {
-                // TODO(E6): pass viewModel::refresh so the banner can retry.
-                InlineError(message = error, onRetry = {})
+                InlineError(message = error, onRetry = viewModel::refresh)
             }
 
             Box(
@@ -106,11 +105,16 @@ fun AsteroidListScreen(
                         title = "SIGNAL LOST",
                         message = error,
                         modifier = Modifier.align(Alignment.Center),
-                        // TODO(E5): pass viewModel::refresh so RETRY can recover.
-                        onRetry = {},
+                        onRetry = viewModel::refresh,
                     )
 
-                    state.asteroids.isNotEmpty() -> LazyColumn(
+                    state.asteroids.isEmpty() -> EmptyPanel(
+                        title = "CLEAR SKIES",
+                        message = "NASA has no close approaches on the radar for the next seven days.",
+                        modifier = Modifier.align(Alignment.Center),
+                    )
+
+                    else -> LazyColumn(
                         modifier = Modifier.fillMaxSize(),
                         contentPadding = PaddingValues(
                             start = 20.dp,
