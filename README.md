@@ -96,3 +96,7 @@ Covered:
 - "Potentially hazardous" is NASA's size/orbit classification, not an impact prediction; the detail screen says so explicitly.
 - All timestamps are displayed in UTC, matching NASA's data.
 - `local.properties` contains this machine's SDK path; regenerate it on another machine with Android Studio or `sdk.dir=/path/to/Android/sdk`.
+
+## License
+
+Released under the [MIT License](LICENSE).
